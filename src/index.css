@@ -1,0 +1,601 @@
+@import '@xyflow/react/dist/style.css';
+
+:root {
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  /* Clara Colors */
+  --clara-green-dark: #1b4d14;
+  --clara-green: #2e7d32;
+  --clara-green-light: #4caf50;
+  --clara-green-subtle: #e8f5e9;
+  --clara-green-glow: rgba(76, 175, 80, 0.15);
+  
+  /* Neutral Colors */
+  --neutral-dark: #1a2332;
+  --neutral-text: #4a5568;
+  --neutral-muted: #718096;
+  --neutral-light: #f7fafc;
+  --neutral-border: #e2e8f0;
+  
+  /* Orange/PyTorch Colors */
+  --pytorch-orange: #ee4c2c;
+  --pytorch-orange-subtle: #fff5f2;
+  
+  /* Layout Colors */
+  --bg-app: #f8fafc;
+  --card-bg: #ffffff;
+  --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 2px 8px -1px rgba(0, 0, 0, 0.03);
+  --card-shadow-hover: 0 10px 25px -5px rgba(46, 125, 50, 0.1), 0 4px 12px -2px rgba(0, 0, 0, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html, #root {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-app);
+  font-family: var(--font-sans);
+  color: var(--neutral-dark);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app-container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* React Flow Customizations */
+.react-flow__background {
+  background-color: var(--bg-app);
+}
+
+.react-flow__handle {
+  width: 10px;
+  height: 10px;
+  background-color: var(--clara-green);
+  border: 2px solid white;
+  box-shadow: 0 0 4px rgba(0,0,0,0.2);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.react-flow__handle:hover {
+  transform: scale(1.3);
+  background-color: var(--clara-green-light);
+}
+
+/* Custom Nodes */
+
+/* 1. Header Node */
+.header-node {
+  width: 940px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 16px;
+  user-select: none;
+}
+
+.header-title-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.header-nvidia {
+  font-size: 54px;
+  font-weight: 800;
+  color: var(--clara-green-light);
+  letter-spacing: -1.5px;
+  text-transform: uppercase;
+}
+
+.header-clara-monai {
+  font-size: 54px;
+  font-weight: 800;
+  color: var(--neutral-dark);
+  letter-spacing: -1.5px;
+}
+
+.header-heartbeat-svg {
+  width: 450px;
+  height: 24px;
+  margin: 6px 0;
+}
+
+.header-subtitle {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--neutral-muted);
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+/* 2. Central Clara Node */
+.clara-central-node {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  border: 3px solid var(--neutral-border);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.clara-central-node:hover {
+  border-color: var(--clara-green-light);
+  box-shadow: 0 0 25px var(--clara-green-glow), var(--card-shadow-hover);
+  transform: scale(1.02);
+}
+
+.clara-cloud-icon-container {
+  color: var(--clara-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.clara-cloud-plus {
+  position: absolute;
+  top: 47%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--clara-green);
+  font-weight: 800;
+}
+
+.clara-central-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--clara-green);
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.clara-central-subtitle {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--neutral-muted);
+  line-height: 1.3;
+}
+
+/* 3. Card Node */
+.card-node {
+  width: 290px;
+  height: 190px;
+  background: var(--card-bg);
+  border: 1.5px solid var(--neutral-border);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.card-node:hover {
+  border-color: var(--clara-green-light);
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.card-icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--clara-green-subtle);
+  color: var(--clara-green);
+  flex-shrink: 0;
+}
+
+/* Custom icon container overrides */
+.card-icon-container.purple {
+  background: #f3e8ff;
+  color: #8b5cf6;
+}
+
+.card-icon-container.orange {
+  background: var(--pytorch-orange-subtle);
+  color: var(--pytorch-orange);
+}
+
+.card-icon-container.blue {
+  background: #e0f2fe;
+  color: #0284c7;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-grow: 1;
+  height: 100%;
+}
+
+.card-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--neutral-dark);
+  line-height: 1.2;
+}
+
+.card-title span {
+  color: var(--clara-green);
+}
+
+.card-desc {
+  font-size: 13px;
+  color: var(--neutral-text);
+  line-height: 1.45;
+}
+
+/* Sub-notes styling in cards */
+.card-subnote {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px dashed var(--neutral-border);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--clara-green);
+  font-weight: 600;
+}
+
+.card-subnote svg {
+  color: var(--clara-green-light);
+}
+
+/* Server Rack Graphic for Beyond Clara */
+.server-rack-container {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.server-device {
+  height: 24px;
+  background: #1e293b;
+  border-radius: 4px;
+  border: 1px solid #334155;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+}
+
+.server-lights {
+  display: flex;
+  gap: 4px;
+}
+
+.server-light {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #4caf50;
+  box-shadow: 0 0 4px #4caf50;
+}
+
+.server-light.blink {
+  animation: blink-anim 1.5s infinite alternate;
+}
+
+.server-label {
+  font-size: 8px;
+  color: #94a3b8;
+  font-family: monospace;
+  letter-spacing: 0.5px;
+}
+
+@keyframes blink-anim {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+/* 4. Comparison Node ("MONAI vs Clara") */
+.comparison-node {
+  width: 940px;
+  background: var(--card-bg);
+  border: 2px solid var(--neutral-border);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.comparison-node:hover {
+  border-color: var(--clara-green-light);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.comparison-header-badge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--bg-app);
+  padding: 2px 16px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--neutral-dark);
+  z-index: 10;
+}
+
+.comparison-content {
+  display: flex;
+  width: 100%;
+  position: relative;
+}
+
+.comparison-side {
+  width: 50%;
+  padding: 12px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.comparison-side.left {
+  padding-right: 40px;
+}
+
+.comparison-side.right {
+  padding-left: 40px;
+}
+
+.comparison-side-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.comparison-brand-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background: var(--clara-green-subtle);
+  color: var(--clara-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.comparison-brand-icon.monai-icon {
+  background: #f0fdf4;
+  color: #16a34a;
+}
+
+.comparison-brand-name {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: var(--clara-green);
+}
+
+.comparison-brand-name.monai-text {
+  color: var(--clara-green);
+}
+
+.comparison-brand-name.clara-text {
+  color: var(--clara-green-dark);
+}
+
+.comparison-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.comparison-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--neutral-text);
+}
+
+.comparison-item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--neutral-light);
+  color: var(--clara-green);
+  flex-shrink: 0;
+}
+
+.comparison-item-icon.orange {
+  color: var(--pytorch-orange);
+  background: var(--pytorch-orange-subtle);
+}
+
+.comparison-item-icon.green-dark {
+  color: var(--clara-green-dark);
+  background: var(--clara-green-subtle);
+}
+
+/* VS Divider */
+.comparison-divider-container {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.comparison-divider-line {
+  width: 1px;
+  height: 100%;
+  border-left: 2px dashed var(--neutral-border);
+}
+
+.comparison-vs-circle {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--clara-green);
+  border: 4px solid var(--card-bg);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.comparison-vs-text {
+  font-size: 14px;
+  font-weight: 800;
+  color: white;
+  letter-spacing: 0.5px;
+}
+
+.comparison-arrows {
+  position: absolute;
+  display: flex;
+  justify-content: space-between;
+  width: 90px;
+  pointer-events: none;
+}
+
+.comparison-arrow {
+  color: var(--clara-green);
+  font-weight: 800;
+}
+
+/* 5. Footer Banner Node */
+.footer-banner-node {
+  width: 940px;
+  background: var(--card-bg);
+  border: 1.5px solid var(--neutral-border);
+  border-radius: 16px;
+  padding: 16px 24px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.footer-banner-node:hover {
+  border-color: var(--clara-green-light);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.footer-column {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 30%;
+}
+
+.footer-column-center {
+  justify-content: center;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--neutral-dark);
+}
+
+.footer-column-center span {
+  color: var(--clara-green);
+}
+
+.footer-icon-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--clara-green-subtle);
+  color: var(--clara-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.footer-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--neutral-dark);
+  line-height: 1.35;
+}
+
+.footer-text span {
+  font-weight: 700;
+  color: var(--clara-green);
+}
+
+.footer-divider {
+  width: 1px;
+  height: 40px;
+  background-color: var(--neutral-border);
+}
+
+/* Controls overlay UI (modern dashboard style) */
+.controls-container {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  z-index: 100;
+  display: flex;
+  gap: 8px;
+}
+
+.control-button {
+  background: white;
+  border: 1px solid var(--neutral-border);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  border-radius: 8px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--neutral-text);
+  transition: all 0.2s ease;
+}
+
+.control-button:hover {
+  color: var(--clara-green);
+  border-color: var(--clara-green-light);
+  transform: translateY(-1px);
+}
