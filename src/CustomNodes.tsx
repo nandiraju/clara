@@ -3,14 +3,14 @@ import { Handle, Position } from '@xyflow/react';
 import type { NodeProps } from '@xyflow/react';
 import {
   Dna,
-  Network,
-  Cpu,
+  Workflow,
   Shield,
-  Monitor,
+  Scan,
   Microscope,
   Server,
   Cloud,
-  Plus,
+  Brain,
+  Globe,
   Flame,
   FlaskConical,
   Package,
@@ -18,7 +18,7 @@ import {
   ShieldCheck,
   Lightbulb,
   Heart,
-  Globe,
+  Monitor,
 } from 'lucide-react';
 
 // Define data types for nodes
@@ -33,28 +33,23 @@ export type CardNodeData = {
   handlePosition: 'left' | 'right';
 };
 
-// Icon selector component
+// Icon selector component using standard Lucide icons only
 const NodeIcon: React.FC<{ name: string; className?: string }> = ({ name, className }) => {
   switch (name) {
     case 'dna':
       return <Dna className={className} size={28} />;
     case 'pipelines':
-      return (
-        <div style={{ position: 'relative', width: 28, height: 28 }}>
-          <Network className={className} size={18} style={{ position: 'absolute', top: 0, left: 0 }} />
-          <Cpu className={className} size={18} style={{ position: 'absolute', bottom: 0, right: 0 }} />
-        </div>
-      );
+      return <Workflow className={className} size={28} />;
     case 'shield':
-      return <Shield className={className} size={28} fill="currentColor" fillOpacity={0.1} />;
+      return <Shield className={className} size={28} />;
     case 'imaging':
-      return <Monitor className={className} size={28} />;
+      return <Scan className={className} size={28} />;
     case 'pathology':
       return <Microscope className={className} size={28} />;
     case 'beyond':
       return <Server className={className} size={28} />;
     default:
-      return <Cpu className={className} size={28} />;
+      return <Workflow className={className} size={28} />;
   }
 };
 
@@ -69,7 +64,6 @@ export const HeaderNode: React.FC<NodeProps> = () => {
       
       {/* Heartbeat ECG Line */}
       <svg className="header-heartbeat-svg" viewBox="0 0 450 24">
-        {/* Flat left line */}
         <path
           d="M 0 12 L 180 12 L 188 4 L 194 20 L 202 2 L 208 16 L 214 12 L 450 12"
           stroke="#4caf50"
@@ -95,7 +89,6 @@ export const ClaraCentralNode: React.FC<NodeProps> = () => {
       
       <div className="clara-cloud-icon-container">
         <Cloud size={60} strokeWidth={1.5} />
-        <Plus size={24} className="clara-cloud-plus" strokeWidth={3} />
       </div>
       <div className="clara-central-title">Clara</div>
       <div className="clara-central-subtitle">Healthcare AI Platform</div>
@@ -157,21 +150,7 @@ export const CardNode: React.FC<NodeProps> = (props) => {
   );
 };
 
-// Custom Brain SVG for MONAI Icon
-const BrainIcon: React.FC<{ size?: number; className?: string }> = ({ size = 48, className }) => {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-      {/* Left Hemisphere (Circuit/Leaf style) */}
-      <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-2.5 2.5h-.75A3.25 3.25 0 0 1 5.5 18.75v-.5A2.75 2.75 0 0 1 2.75 15.5h-.25A1.5 1.5 0 0 1 1 14v-2.5A1.5 1.5 0 0 1 2.5 10h.25A2.75 2.75 0 0 1 5.5 7.25v-.5a3.25 3.25 0 0 1 3.25-3.25h.75z" fill="currentColor" fillOpacity="0.1" />
-      {/* Right Hemisphere (Organized Lobes) */}
-      <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 2.5 2.5h.75A3.25 3.25 0 0 0 18.5 18.75v-.5A2.75 2.75 0 0 0 21.25 15.5h.25A1.5 1.5 0 0 0 23 14v-2.5A1.5 1.5 0 0 0 21.5 10h-.25A2.75 2.75 0 0 0 18.5 7.25v-.5A3.25 3.25 0 0 0 15.25 3.5h-.75z" fill="none" />
-      {/* Inside Details */}
-      <path d="M6 10h4M6 14h4M18 10h-4M18 14h-4" />
-    </svg>
-  );
-};
-
-// 4. Comparison Node ("MONAI vs Clara")
+// 4. Comparison Node ("MONAI vs. Clara")
 export const ComparisonNode: React.FC<NodeProps> = () => {
   return (
     <div className="comparison-node">
@@ -182,7 +161,7 @@ export const ComparisonNode: React.FC<NodeProps> = () => {
         <div className="comparison-side left">
           <div className="comparison-side-header">
             <div className="comparison-brand-icon monai-icon">
-              <BrainIcon size={34} />
+              <Brain size={34} />
             </div>
             <div className="comparison-brand-name monai-text">MONAI</div>
           </div>
@@ -225,10 +204,7 @@ export const ComparisonNode: React.FC<NodeProps> = () => {
         <div className="comparison-side right">
           <div className="comparison-side-header">
             <div className="comparison-brand-icon">
-              <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Cloud size={30} strokeWidth={1.5} />
-                <Plus size={12} style={{ position: 'absolute', top: '48%', left: '50%', transform: 'translate(-50%, -50%)', fontWeight: 'bold' }} />
-              </div>
+              <Cloud size={32} strokeWidth={2} />
             </div>
             <div className="comparison-brand-name clara-text">CLARA</div>
           </div>
@@ -288,10 +264,7 @@ export const FooterBannerNode: React.FC<NodeProps> = () => {
           <span>MONAI</span> = medical imaging AI research toolkit
         </div>
         <div className="footer-icon-circle" style={{ background: '#efeaf5', color: '#8b5cf6' }}>
-          <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Heart size={20} fill="currentColor" fillOpacity={0.1} />
-            <Plus size={8} style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', fontWeight: 'bold', color: 'white' }} />
-          </div>
+          <Heart size={20} fill="currentColor" fillOpacity={0.15} />
         </div>
       </div>
     </div>
